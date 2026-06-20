@@ -1,0 +1,23 @@
+{
+  "name": "减肥监督小程序",
+  "short_name": "减肥监督",
+  "description": "记录体重、饮食、运动、睡眠和酒局，监督减肥计划。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

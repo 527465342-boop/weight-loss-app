@@ -1,0 +1,208 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --danger:#dc2626;
+  --good:#16a34a;
+  --warn:#d97706;
+  --shadow:0 10px 30px rgba(17,24,39,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+body.dark{
+  --bg:#0f172a;
+  --card:#111827;
+  --text:#f9fafb;
+  --muted:#cbd5e1;
+  --border:#334155;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.app-header{
+  max-width:1100px;
+  margin:0 auto;
+  padding:28px 20px 10px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:flex-start;
+}
+h1{margin:0 0 8px;font-size:30px}
+h2{margin:0;font-size:20px}
+p{line-height:1.6}
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:10px 20px 40px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:22px;
+  margin:18px 0;
+}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  margin-bottom:16px;
+}
+.grid{
+  display:grid;
+  gap:14px;
+}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  font-size:14px;
+  color:var(--muted);
+}
+input,select,textarea{
+  width:100%;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  border-radius:12px;
+  padding:11px 12px;
+  font-size:15px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+button,.ghost-btn,.danger-btn{
+  border:none;
+  border-radius:12px;
+  padding:11px 15px;
+  cursor:pointer;
+  font-weight:650;
+}
+button{
+  background:var(--primary);
+  color:white;
+}
+button:hover{background:var(--primary-dark)}
+.ghost-btn{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.danger-btn{
+  background:var(--danger);
+  color:white;
+}
+.actions{
+  margin-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.actions.compact{margin-top:0}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:13px;
+  background:rgba(37,99,235,.12);
+  color:var(--primary);
+  font-weight:700;
+}
+.muted{color:var(--muted);font-size:14px}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+.stat{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+.stat b{
+  display:block;
+  font-size:24px;
+  margin-bottom:5px;
+}
+.stat span{color:var(--muted);font-size:13px}
+.score-box{
+  margin-top:18px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  line-height:1.7;
+}
+.score-good{border-color:rgba(22,163,74,.35);background:rgba(22,163,74,.08)}
+.score-warn{border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.08)}
+.score-bad{border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.08)}
+.advice{
+  display:grid;
+  gap:10px;
+}
+.advice-item{
+  border-left:4px solid var(--primary);
+  padding:10px 12px;
+  background:rgba(37,99,235,.08);
+  border-radius:10px;
+  line-height:1.65;
+}
+.advice-item.warn{border-left-color:var(--warn);background:rgba(217,119,6,.08)}
+.advice-item.good{border-left-color:var(--good);background:rgba(22,163,74,.08)}
+.table-wrap{overflow:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:820px;
+}
+th,td{
+  padding:11px 10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:14px;
+}
+th{color:var(--muted);font-weight:700}
+.import-label{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+}
+.import-label input{
+  position:absolute;
+  left:-9999px;
+}
+footer{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px 30px;
+  color:var(--muted);
+  font-size:13px;
+}
+canvas{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+@media(max-width:800px){
+  .app-header{flex-direction:column}
+  .grid.two,.grid.three,.stats-grid{grid-template-columns:1fr}
+  .section-title{align-items:flex-start;flex-direction:column}
+}
