@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>减肥监督小程序</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="减肥监督" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>减肥监督小程序</h1>
+      <p>记录体重、饮食、运动、睡眠和酒局，自动给出执行建议。</p>
+    </div>
+    <button id="themeBtn" class="ghost-btn">深色/浅色</button>
+  </header>
+
+  <main class="container">
+    <section class="card profile-card">
+      <div class="section-title">
+        <h2>个人目标</h2>
+        <span id="bmiBadge" class="badge">BMI --</span>
+      </div>
+      <div class="grid two">
+        <label>身高 cm
+          <input id="height" type="number" min="100" max="230" step="0.1">
+        </label>
+        <label>当前体重 kg
+          <input id="currentWeight" type="number" min="30" max="250" step="0.05">
+        </label>
+        <label>第一阶段目标 kg
+          <input id="targetWeight" type="number" min="30" max="250" step="0.05">
+        </label>
+        <label>每日热量目标 kcal
+          <input id="calorieTarget" type="number" min="1000" max="4000" step="50">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="saveProfileBtn">保存目标</button>
+        <button id="resetDemoBtn" class="ghost-btn">恢复默认</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><b id="statStart">93.25</b><span>起始体重 kg</span></div>
+        <div class="stat"><b id="statChange">0.00</b><span>累计变化 kg</span></div>
+        <div class="stat"><b id="statToGoal">--</b><span>距目标 kg</span></div>
+        <div class="stat"><b id="statStreak">0</b><span>连续记录天数</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>今日打卡</h2>
+        <span id="todayDate" class="muted"></span>
+      </div>
+
+      <div class="grid three">
+        <label>今日体重 kg
+          <input id="logWeight" type="number" min="30" max="250" step="0.05" placeholder="例如 93.00">
+        </label>
+        <label>腰围 cm（可选）
+          <input id="logWaist" type="number" min="40" max="200" step="0.1" placeholder="例如 102">
+        </label>
+        <label>步数
+          <input id="steps" type="number" min="0" max="100000" step="100" placeholder="目标 8000">
+        </label>
+        <label>摄入热量 kcal（可估算）
+          <input id="calories" type="number" min="0" max="6000" step="50" placeholder="目标 1800-2000">
+        </label>
+        <label>运动分钟
+          <input id="exerciseMin" type="number" min="0" max="300" step="5" placeholder="例如 40">
+        </label>
+        <label>睡眠小时
+          <input id="sleepHours" type="number" min="0" max="16" step="0.25" placeholder="目标 7">
+        </label>
+        <label>饮酒标准杯
+          <input id="alcohol" type="number" min="0" max="20" step="0.5" placeholder="0">
+        </label>
+        <label>蛋白质达标？
+          <select id="proteinOk">
+            <option value="yes">达标</option>
+            <option value="no">未达标</option>
+          </select>
+        </label>
+        <label>晚间宵夜？
+          <select id="lateSnack">
+            <option value="no">没有</option>
+            <option value="yes">有</option>
+          </select>
+        </label>
+      </div>
+
+      <label>备注
+        <textarea id="note" rows="3" placeholder="例如：晚上有酒局，吃了鱼虾和青菜，没吃主食。"></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="saveLogBtn">保存今日打卡</button>
+        <button id="clearTodayBtn" class="ghost-btn">清空今日</button>
+      </div>
+
+      <div id="todayScore" class="score-box"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>趋势图</h2>
+        <span class="muted">体重下降看周平均，不要被单日波动影响</span>
+      </div>
+      <canvas id="weightChart" height="220"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>本周监督建议</h2>
+        <span id="weekRange" class="muted"></span>
+      </div>
+      <div id="coachAdvice" class="advice"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>历史记录</h2>
+        <div class="actions compact">
+          <button id="exportBtn" class="ghost-btn">导出数据</button>
+          <label class="import-label ghost-btn">导入数据
+            <input id="importFile" type="file" accept="application/json">
+          </label>
+          <button id="deleteAllBtn" class="danger-btn">删除全部</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>体重</th>
+              <th>腰围</th>
+              <th>步数</th>
+              <th>热量</th>
+              <th>运动</th>
+              <th>睡眠</th>
+              <th>酒</th>
+              <th>评分</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>提示：本工具用于自我监督，不替代医生建议。若有高血压、糖尿病、痛风、脂肪肝或正在用药，建议先体检并咨询医生。</p>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
